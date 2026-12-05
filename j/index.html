@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>You're invited · LoopExplore</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .open { display: block; text-align: center; background: var(--ink); color: #fff; text-decoration: none;
+          font-weight: 700; font-size: 19px; padding: 18px; border-radius: 18px; margin: 26px 0 12px; }
+  .meta { color: var(--muted); }
+  #title { font: 800 40px/1.08 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif; margin: 6px 0 10px; }
+  .kicker { font-weight: 800; letter-spacing: 1.4px; font-size: 13px; color: var(--history); }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main>
+  <div class="kicker" id="kicker">YOU'RE INVITED</div>
+  <div id="title">Opening your invite…</div>
+  <p class="meta" id="meta"></p>
+  <a class="open" id="open" href="#">Open in LoopExplore</a>
+  <p class="meta">Don't have LoopExplore yet? It's coming soon to the App Store. Keep this link and open it once you have the app.</p>
+  <footer>LoopExplore · <a href="../privacy.html">Privacy</a> · <a href="../">Help</a></footer>
+</main>
+<script>
+  // Only the loop's name and stop count are shown here. The stops themselves open in the app.
+  const code = new URLSearchParams(location.search).get("c") || "";
+  const ok = /^[A-Za-z0-9]{10}$/.test(code);
+  const $ = (id) => document.getElementById(id);
+  $("open").href = ok ? "loopexplore://join/" + code : "#";
+  if (!ok) { $("title").textContent = "This invite link looks incomplete."; $("open").style.display = "none"; }
+  else fetch("https://hkebarpwicwgacujuhki.supabase.co/rest/v1/rpc/freenyc_share_preview", {
+    method: "POST",
+    headers: { "apikey": "sb_publishable_r3JkCxWLGaBPjr5HIGFkCw_8_h2cVG5", "Content-Type": "application/json" },
+    body: JSON.stringify({ p_code: code })
+  }).then(r => r.json()).then(p => {
+    if (!p || !p.title) { $("title").textContent = "This invite isn't available."; $("meta").textContent = "The person who made it may have turned the link off."; $("open").style.display = "none"; return; }
+    $("kicker").textContent = p.kind === "plan" ? "YOU'RE INVITED TO A DAY PLAN" : "YOU'RE INVITED TO A LOOP";
+    $("title").textContent = p.title;
+    $("meta").textContent = p.stops + (p.stops === 1 ? " stop" : " stops") + " · Open it in the app to see the stops and join with your first name.";
+    document.title = p.title + " · LoopExplore";
+  }).catch(() => { $("title").textContent = "You're invited to a LoopExplore loop"; });
+</script>
+</body>
+</html>
