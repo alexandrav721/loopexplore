@@ -2,46 +2,198 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>You're invited · LoopExplore</title>
+<meta property="og:title" content="A walk someone sent you · LoopExplore">
+<meta property="og:description" content="Ready-made walks through New York. Open the link to see every stop.">
+<meta name="theme-color" content="#fff8ee">
 <link rel="stylesheet" href="../style.css">
 <style>
-  .open { display: block; text-align: center; background: var(--ink); color: #fff; text-decoration: none;
-          font-weight: 700; font-size: 19px; padding: 18px; border-radius: 18px; margin: 26px 0 12px; }
-  .meta { color: var(--muted); }
-  #title { font: 800 40px/1.08 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif; margin: 6px 0 10px; }
-  .kicker { font-weight: 800; letter-spacing: 1.4px; font-size: 13px; color: var(--history); }
+  /* A shared loop opens here, no app needed (9 Dec 2026): who sent it, the facts, every stop, and I'm in.
+     Like a Partiful invite: the link itself is the page. */
+  [hidden] { display: none !important; }
+  main { padding-top: 22px; }
+  .kicker { font-weight: 800; letter-spacing: 1.2px; font-size: 13px; color: var(--history); text-transform: uppercase; margin: 0; }
+  .from { font-weight: 700; font-size: 17px; color: var(--history); margin: 0 0 4px; }
+  #title { font: 800 38px/1.08 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif; margin: 4px 0 8px; letter-spacing: -0.4px; }
+  .meta { color: var(--muted); margin: 0; }
+  .facts { font-weight: 700; color: var(--ink); margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+  .cover { width: 100%; aspect-ratio: 16 / 10; max-width: 100%; object-fit: cover; border-radius: 22px; display: block; margin: 0 0 16px;
+           filter: saturate(1.22) sepia(.14) brightness(1.02); background: #eee6d9; }
+  .when { background: #fff; border-radius: 18px; padding: 14px 16px; margin: 14px 0 0; display: flex; gap: 14px; align-items: center; }
+  .when .day { width: 58px; height: 58px; border-radius: 14px; background: var(--paper); display: grid; place-items: center; text-align: center; flex: none; }
+  .when .day b { display: block; font-size: 24px; line-height: 1; }
+  .when .day small { font-size: 11px; font-weight: 800; color: var(--history); letter-spacing: 1px; }
+  .stops { list-style: none; padding: 0; margin: 18px 0 0; background: #fff; border-radius: 20px; }
+  .stop { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid rgba(17,17,20,.08); }
+  .stop:first-child { border-top: 0; }
+  .num { width: 30px; height: 30px; border-radius: 15px; color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; flex: none; }
+  .stop .t { flex: 1; min-width: 0; }
+  .stop b { display: block; font-size: 16px; line-height: 1.25; }
+  .stop small { color: var(--muted); font-size: 13px; }
+  .stop .ph { width: 62px; height: 52px; border-radius: 10px; object-fit: cover; flex: none; filter: saturate(1.22) sepia(.14); background: #eee6d9; }
+  .stop .tile { width: 62px; height: 52px; border-radius: 10px; flex: none; }
+  .going { margin: 14px 0 0; font-weight: 600; }
+  .rsvp { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .rsvp label { flex-basis: 100%; }
+  .rsvp input { flex: 1 1 160px; min-width: 0; font: 500 17px/1.2 -apple-system, sans-serif; padding: 14px 16px;
+                border-radius: 14px; border: 1.5px solid rgba(0,0,0,.15); background: #fff; color: #111; }
+  .rsvp button { flex: 0 0 auto; font: 700 17px/1 -apple-system, sans-serif; padding: 14px 22px; border: 0; min-height: 50px;
+                 border-radius: 14px; background: var(--ink); color: #fff; cursor: pointer; }
+  .rsvp button:disabled { opacity: .6; }
+  #going { font-weight: 600; margin-top: 10px; }
+  .open { display: block; text-align: center; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; padding: 17px;
+          border-radius: 18px; margin: 22px 0 10px; background: linear-gradient(90deg, var(--history), #8a3ffc 55%, var(--food)); }
+  .soft { display: block; text-align: center; font-weight: 700; padding: 10px; }
+  .credits { font-size: 12px; color: var(--muted); margin-top: 22px; }
 </style>
 </head>
 <body>
 <div class="bar"></div>
 <main>
-  <div class="kicker" id="kicker">YOU'RE INVITED</div>
+  <img class="cover" id="cover" alt="" hidden>
+  <p class="from" id="from" hidden></p>
+  <p class="kicker" id="kicker">You're invited</p>
   <div id="title">Opening your invite…</div>
+  <p class="facts" id="facts"></p>
   <p class="meta" id="meta"></p>
+  <div class="when" id="when" hidden><div class="day"><small id="wm"></small><b id="wd"></b></div><div><b id="wt"></b><br><span class="meta" id="wp"></span></div></div>
+  <p class="going" id="goinglist" hidden></p>
+  <ol class="stops" id="stops" hidden></ol>
+
+  <form class="rsvp" id="rsvp" hidden>
+    <label for="name" class="meta" id="rsvplabel">Coming? Add your first name so they know.</label>
+    <input id="name" name="name" maxlength="30" autocomplete="given-name" placeholder="First name" required>
+    <button id="in" type="submit">I'm in</button>
+  </form>
+  <p id="going" hidden></p>
+
   <a class="open" id="open" href="#">Open in LoopExplore</a>
-  <p class="meta">Don't have LoopExplore yet? It's coming soon to the App Store. Keep this link and open it once you have the app.</p>
+  <p class="meta" id="appnote">Start it, save it or change the stops in the app. LoopExplore is coming soon to the App Store.</p>
+  <a class="soft" id="wl" href="../waitlist/?src=shared-link">Get on the waitlist</a>
+  <p class="credits" id="credits"></p>
   <footer>LoopExplore · <a href="../privacy.html">Privacy</a> · <a href="../">Help</a></footer>
 </main>
 <script>
-  // Only the loop's name and stop count are shown here. The stops themselves open in the app.
+  const API = "https://xixigjytzakemapnseap.supabase.co/rest/v1/rpc/";
+  const KEY = "sb_publishable_rXjgSnIbngQEgMrBP42hzA_inyzvAwD";
   const code = new URLSearchParams(location.search).get("c") || "";
   const ok = /^[A-Za-z0-9]{10}$/.test(code);
   const $ = (id) => document.getElementById(id);
+  const CAT = { art: ["Art", "#ff2e7d"], music: ["Music & dance", "#b833d9"], outdoors: ["Outdoors", "#4dbf21"], history: ["History", "#2b4fff"],
+    science: ["Science", "#009ded"], books: ["Books & talks", "#009499"], food: ["Food", "#f29e0d"], fitness: ["Fitness", "#12a66b"],
+    kids: ["Kids", "#f259b8"], views: ["Views", "#e6cc00"], photo_spots: ["Photo spots", "#ee4d1a"], film: ["Movies & TV", "#6b33d9"], community: ["Community", "#8c7361"] };
+  const https = (u) => typeof u === "string" && u.startsWith("https://") ? u : null;
+  const nyc = (d, o) => new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: "America/New_York" }, o)).format(d);
+  function miles(stops) {
+    let m = 0; const r = Math.PI / 180;
+    for (let i = 1; i < stops.length; i++) {
+      const a = stops[i - 1], b = stops[i];
+      const x = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2;
+      m += 2 * 6371000 * Math.asin(Math.sqrt(x));
+    }
+    return m * 1.25 / 1609.34;
+  }
+  function duration(min) { const m = Math.max(5, Math.round(min / 5) * 5); return m < 60 ? m + " min" : (m % 60 ? Math.floor(m / 60) + " hr " + (m % 60) + " min" : (m / 60) + " hr"); }
+
+  function render(s) {
+    const p = s.payload || {}, stops = Array.isArray(p.stops) ? p.stops : [], members = Array.isArray(s.members) ? s.members : [];
+    const by = typeof p.by === "string" && p.by.trim() ? p.by.trim().slice(0, 30) : null;
+    const meet = p.meetAt ? new Date(p.meetAt) : null;
+    document.title = s.title + " · LoopExplore";
+    $("title").textContent = s.title;
+    if (s.brand) $("kicker").textContent = "Photo hunt · sponsored by " + s.brand.name;
+    else if (s.kind === "plan") $("kicker").textContent = "You're invited to a day plan";
+    else if (s.kind === "hunt") $("kicker").textContent = "You're invited to a photo hunt";
+    else if (meet) $("kicker").textContent = "You're invited to a walk";
+    else $("kicker").textContent = "A walk someone sent you";
+    if (by) { $("from").hidden = false; $("from").textContent = (meet ? "Hosted by " : "Shared by ") + by; }
+    $("kicker").hidden = !!by && !s.brand && s.kind === "loop" && !meet;
+    const facts = [p.minutes ? duration(p.minutes) : null, stops.length > 1 ? miles(stops).toFixed(1) + " mi" : null,
+      stops.length + (stops.length === 1 ? " stop" : " stops"), typeof p.costText === "string" ? p.costText : null].filter(Boolean);
+    $("facts").textContent = facts.join(" · ");
+    $("meta").textContent = s.brand && s.brand.reward ? "Reward: " + s.brand.reward : (p.area ? p.area : "");
+    if (meet && !isNaN(meet)) {
+      $("when").hidden = false;
+      $("wm").textContent = nyc(meet, { month: "short" }).toUpperCase();
+      $("wd").textContent = nyc(meet, { day: "numeric" });
+      $("wt").textContent = nyc(meet, { weekday: "long", hour: "numeric", minute: "2-digit" });
+      $("wp").textContent = stops[0] ? "Meet at " + stops[0].title : "";
+    }
+    if (members.length) { $("goinglist").hidden = false; $("goinglist").textContent = (meet ? "Going: " : "Joined: ") + members.map((m) => m.name).filter(Boolean).slice(0, 8).join(", "); }
+    const cover = stops.find((x) => https(x.imageURL));
+    if (cover) { $("cover").src = https(cover.imageURL); $("cover").alt = cover.title; $("cover").hidden = false; }
+    const list = $("stops"); list.replaceChildren();
+    stops.slice(0, 20).forEach((st, i) => {
+      const cat = CAT[(st.categories || [])[0]] || ["Stop", "#8c8c8c"];
+      const li = document.createElement("li"); li.className = "stop";
+      const n = document.createElement("span"); n.className = "num"; n.style.background = cat[1]; n.textContent = i + 1;
+      const t = document.createElement("div"); t.className = "t";
+      const b = document.createElement("b"); b.textContent = st.title;
+      const sm = document.createElement("small");
+      sm.textContent = [cat[0], String(st.id || "").startsWith("treat-") && st.freeDetails ? st.freeDetails : null].filter(Boolean).join(" · ");
+      t.append(b, sm);
+      li.append(n, t);
+      const img = https(st.imageURL);
+      if (img) { const im = document.createElement("img"); im.className = "ph"; im.src = img; im.alt = ""; im.loading = "lazy"; li.append(im); }
+      else { const tile = document.createElement("span"); tile.className = "tile"; tile.style.background = cat[1] + "26"; li.append(tile); }
+      list.append(li);
+    });
+    list.hidden = !stops.length;
+    const credits = [...new Set(stops.map((x) => x.photoCredit).filter((c) => typeof c === "string" && c))];
+    $("credits").textContent = credits.length ? "Photos: " + credits.map((c) => c.replace(/^Photo: /, "")).join("; ") + ". Colors adjusted." : "";
+    if (meet) $("rsvplabel").textContent = "Coming? Add your first name so " + (by || "they") + " knows.";
+    $("rsvp").hidden = s.kind === "hunt";
+  }
+  window.__renderShare = render;   // used only to preview the page with sample data
+
   $("open").href = ok ? "loopexplore://join/" + code : "#";
-  if (!ok) { $("title").textContent = "This invite link looks incomplete."; $("open").style.display = "none"; }
-  else fetch("https://hkebarpwicwgacujuhki.supabase.co/rest/v1/rpc/freenyc_share_preview", {
-    method: "POST",
-    headers: { "apikey": "sb_publishable_r3JkCxWLGaBPjr5HIGFkCw_8_h2cVG5", "Content-Type": "application/json" },
+  if (!ok) { $("title").textContent = "This invite link looks incomplete."; $("open").hidden = true; }
+  else fetch(API + "freenyc_share_get", {
+    method: "POST", headers: { "apikey": KEY, "Content-Type": "application/json" },
     body: JSON.stringify({ p_code: code })
-  }).then(r => r.json()).then(p => {
-    if (!p || !p.title) { $("title").textContent = "This invite isn't available."; $("meta").textContent = "The person who made it may have turned the link off."; $("open").style.display = "none"; return; }
-    $("kicker").textContent = p.kind === "plan" ? "YOU'RE INVITED TO A DAY PLAN" : "YOU'RE INVITED TO A LOOP";
-    $("title").textContent = p.title;
-    $("meta").textContent = p.stops + (p.stops === 1 ? " stop" : " stops") + " · Open it in the app to see the stops and join with your first name.";
-    document.title = p.title + " · LoopExplore";
-  }).catch(() => { $("title").textContent = "You're invited to a LoopExplore loop"; });
+  }).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((s) => {
+    if (!s || !s.title) throw "gone";
+    render(s);
+  }).catch(() => {
+    $("title").textContent = "This invite isn't available.";
+    $("meta").textContent = "The person who made it may have turned the link off.";
+    $("open").hidden = true;
+  });
+
+  // "I'm in": joins with your first name (the same thing the app does), no app needed.
+  // A random id kept in this browser means saying "I'm in" again updates your name instead of adding you twice.
+  function memberID() {
+    const fresh = () => (crypto.randomUUID ? crypto.randomUUID()
+      : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
+    try { let id = localStorage.getItem("le-member"); if (!id) { id = fresh(); localStorage.setItem("le-member", id); } return id; }
+    catch (e) { return fresh(); }
+  }
+  $("rsvp").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("name").value.trim();
+    if (!name) return;
+    $("in").disabled = true;
+    fetch(API + "freenyc_share_join", {
+      method: "POST", headers: { "apikey": KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_code: code, p_member_id: memberID(), p_name: name })
+    }).then(async (r) => {
+      if (r.ok) return r.json();
+      const msg = (await r.text()).toLowerCase();
+      throw new Error(msg.includes("full") ? "full" : msg.includes("not found") ? "gone" : "net");
+    }).then((v) => {
+      const names = (v.members || []).map((m) => m.name).filter(Boolean);
+      $("rsvp").hidden = true;
+      $("going").hidden = false;
+      $("going").textContent = "You're in, " + name + "." + (names.length > 1 ? " Going: " + names.join(", ") + "." : "");
+    }).catch((err) => {
+      $("in").disabled = false; $("going").hidden = false;
+      const why = err && err.message;
+      $("going").textContent = why === "full" ? "This loop is full." : why === "gone" ? "This invite isn't available anymore."
+        : "That didn't go through. Check your connection and try again.";
+    });
+  });
 </script>
 </body>
 </html>
