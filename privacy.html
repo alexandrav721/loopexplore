@@ -10,32 +10,100 @@
 <div class="bar"></div>
 <main>
   <h1>Privacy <span class="pop">policy</span></h1>
-  <p class="lede">LoopExplore is built so that where you walk stays on your phone. No account, no ads, no tracking.</p>
-  <p><strong>Effective:</strong> December 3, 2026</p>
+  <p class="lede">LoopExplore is built so that where you walk stays on your phone. No sign-up, no ads, no tracking. The app gives you an account in the background so your loops, ratings and comments work. Photo hunts have their own section below.</p>
+  <p><strong>Effective:</strong> December 8, 2026</p>
 
   <h2>The short version</h2>
   <div class="card">
-    <p><span class="dot" style="background:var(--outdoors)"></span>Your walks, the stories you've found and your settings are stored <strong>only on your iPhone</strong>.</p>
-    <p><span class="dot" style="background:var(--history)"></span>To show stories, directions and weather, the app sends your <strong>current location</strong> to the services listed below, at the moment it needs them.</p>
-    <p><span class="dot" style="background:var(--art)"></span>We don't sell data, show ads, use analytics or tracking tools, or build a profile of you.</p>
+    <p><span class="dot" style="background:var(--outdoors)"></span>Your walk paths and where you start a loop <strong>never leave your iPhone</strong>.</p>
+    <p><span class="dot" style="background:var(--history)"></span>You get an <strong>anonymous account</strong> on first launch, with nothing to fill in. It keeps a copy of your loops, found stories, walk totals and settings on our server. Sign in with Apple only if you want them on another phone.</p>
+    <p><span class="dot" style="background:var(--art)"></span>Comments you write on a shared loop show your first name to people who can open that loop. Ratings show only as an average.</p>
+    <p><span class="dot" style="background:var(--outdoors)"></span>To show stories, directions and weather, the app sends your <strong>current location</strong> to the services listed below, at the moment it needs them.</p>
+    <p><span class="dot" style="background:var(--history)"></span>We don't sell data, show ads, use analytics or tracking tools, or build an ad profile of you. You can delete your data in the app at any time.</p>
   </div>
 
-  <h2>What stays on your phone</h2>
+  <h2>Your account</h2>
   <ul>
-    <li>The interests, walk length and day-plan hours you choose.</li>
-    <li>Your walk history: a simplified trace of loops you walked (one point about every 25 m), used only to steer future loops onto new streets.</li>
-    <li>Stories you've found, saved places and your weekly goal.</li>
+    <li>On first launch the app makes an anonymous account for you. It has a random id. It has no name, email or password.</li>
+    <li><strong>Sign in with Apple is optional.</strong> It ties that same account to your Apple ID, so your stuff follows you to a new phone. You never need it to make, share, walk, rate or comment on a loop.</li>
+    <li>When you sign in with Apple, Apple gives us an email address. If you chose Hide My Email, it is a private relay address from Apple. We keep it with your sign-in. We don't send you email.</li>
+    <li>Apple also shares your name the first time, if you choose to. We keep only your first name, and only if you haven't set one in <strong>Me</strong>. It is shown next to your comments, and you can change or clear it there.</li>
+    <li>If your Apple ID already has a LoopExplore account (from another phone), signing in moves this phone's stuff into that account.</li>
+    <li>You can add a first name (up to 30 characters) in <strong>Me</strong>. It is shown next to your comments.</li>
+    <li>The account's sign-in keys are kept in your iPhone's Keychain.</li>
   </ul>
-  <p>You can erase your walks and stories at any time in <strong>Me → Erase my walks and stories</strong>. Deleting the app also deletes all of it.</p>
+
+  <h2>What your account keeps on our server</h2>
+  <p>This is copied to your account whether or not you sign in with Apple, so it can come back on a new phone.</p>
+  <ul>
+    <li>Loops and plans you made, and loops, plans and hunts you joined: their link code, title, kind, and whether you made or joined them.</li>
+    <li>Your interests and settings: interests, walk length, day-plan hours, saved places and the "$0 only" choice.</li>
+    <li>Stories you've found: the place name and where it is, the story text, its source link, tags and neighborhood, the photo link and credit, and when you found it.</li>
+    <li>Loops you finished: the date, minutes, distance and number of stories. Not the route.</li>
+    <li>Your first name, ratings, comments, reports and blocks (see below).</li>
+    <li>Free events you submit (needs Sign in with Apple): the title, place, time, description and link you enter. We review each one before it appears in the app, and you can see yours in <strong>Me</strong>.</li>
+  </ul>
+  <p>When you remove something on your phone, it is removed from your account too. We keep a small marker so it doesn't come back on another phone.</p>
+
+  <h2>What never leaves your phone</h2>
+  <ul>
+    <li>Your walk history: a simplified trace of loops you walked (one point about every 25 m), used only to steer future loops onto new streets.</li>
+    <li>Where you start a loop. A shared loop sends its stops only.</li>
+    <li>Your weekly goal.</li>
+    <li>Photos you take at your stops for your scrapbook card. They stay on this phone and are deleted when you put the walk away. They leave only if you share the card yourself.</li>
+  </ul>
+  <p><strong>Me → Erase my walks and stories</strong> erases your walks and found stories from this phone and from your account.</p>
 
   <h2>What leaves your phone, and why</h2>
   <ul>
     <li><strong>Wikipedia and Wikimedia Commons</strong> (Wikimedia Foundation): your approximate location, to find stories and photos near you. <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">Their privacy policy</a>.</li>
     <li><strong>Apple Maps</strong> (Apple): the start and stop points of your loop, to get walking directions, and map tiles. <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
+    <li><strong>Sign in with Apple</strong> (Apple), only if you use it: Apple confirms who you are and gives us the email address and, if you choose, the first name described above.</li>
     <li><strong>Open-Meteo</strong>: your location rounded to about 100 m, to get today's weather for planning. <a href="https://open-meteo.com/en/terms">Their terms</a>.</li>
-    <li><strong>Our server (Supabase)</strong>: the app downloads the list of free NYC events. No location or personal data is sent to us.</li>
+    <li><strong>Our server (Supabase, in the United States)</strong>: your account and what it keeps (above), loops you share, ratings, comments, walk counts (below) and photo hunts. The app also downloads the list of free NYC events from it.</li>
   </ul>
   <p>Like any website, these services can see your device's IP address when the app connects to them.</p>
+
+  <h2>Ratings and comments</h2>
+  <ul>
+    <li>On a shared loop you can give 1 to 5 stars and write comments of up to 280 characters. One rating per person per loop. You can change it.</li>
+    <li><strong>Ratings</strong> are shown only as an average and a count. No one sees who gave which rating.</li>
+    <li><strong>Comments</strong> show your first name, or "Someone" if you haven't set one. Anyone who can open the loop can read them: people with its link while the link is on, people who joined it, and, on featured loops, everyone using the app.</li>
+    <li>You can delete your own comments. The person who made a loop can delete comments on it. LoopExplore can hide or delete any comment.</li>
+    <li><strong>Report</strong> a comment and it is hidden for you right away and sent to LoopExplore to review.</li>
+    <li><strong>Block</strong> a person and you won't see their comments anywhere. They aren't told.</li>
+    <li>When you join a shared loop or hunt, the first name you type there is shown to others who open that link.</li>
+  </ul>
+  <p>Our <a href="terms.html">terms</a> explain what is not allowed.</p>
+
+  <h2>Featured loops</h2>
+  <ul>
+    <li>LoopExplore picks a few loops to feature and shows them to everyone in the app. We only pick loops whose link is on, or our own. We may edit the title, description and cover photo.</li>
+    <li>A featured loop shows "LoopExplore pick". The creator's first name is shown only if they tell us they agree.</li>
+    <li>A featured loop shows its stops as they were when we published it.</li>
+    <li>Some featured loops may show a sponsor's name and a link to their site.</li>
+  </ul>
+
+  <h2>Walk numbers</h2>
+  <ul>
+    <li>When you start or finish a shared loop, the app tells our server. We count at most one start and one finish per person, per loop, per day. The creator's own walks don't count. Photo hunts have their own counts (see below).</li>
+    <li>Each record holds the loop, the day, the hour (New York time) and your account id. The id is there only so a walk isn't counted twice. After 30 days, a nightly job removes the id and only the numbers stay.</li>
+    <li>The loop's creator and LoopExplore can see that loop's numbers: starts, finishes, rating average and count (also among people who walked it), comment count, and the busiest day and hour. <strong>Never who.</strong></li>
+    <li>The busiest day and hour are shown only after 5 starts, so no one can tell when one person walked.</li>
+    <li>We may show these numbers to brands we work with on featured loops. They never include who walked.</li>
+  </ul>
+
+  <h2>Signing out and deleting your data</h2>
+  <ul>
+    <li><strong>Sign out</strong> (in Me, when signed in with Apple) asks first, then clears this phone and starts a fresh anonymous account. Your stuff stays in your account for the next time you sign in.</li>
+    <li><strong>Delete my account</strong> (signed in with Apple) or <strong>Delete my data</strong> (not signed in) is in Me, under Account. It asks first and can't be undone.</li>
+    <li>It erases from our server: your name, saved loops and plans, found stories, walk totals, settings, ratings, comments, reports, blocks, your memberships in loops and hunts, and your hunt photos. Then the account itself is deleted. This phone is cleared and starts fresh.</li>
+    <li>Loops you made that other people joined stay for them, without your name. Hunts you made that others joined also stay, end on their usual date, and their photos are deleted 30 days later. Loops nobody else joined are deleted, with their numbers.</li>
+    <li>Featured loops you made stay featured, shown as "LoopExplore pick".</li>
+    <li>Walk counts on loops that stay remain as numbers, with no account id.</li>
+    <li>Deleting doesn't remove LoopExplore from your Apple ID. You can do that in your Apple ID settings, under Sign in with Apple.</li>
+    <li>Deleting the app doesn't delete your account. Use <strong>Delete my data</strong> first. If you never signed in with Apple, you may not be able to get back into that account later.</li>
+  </ul>
 
   <h2>Location permission</h2>
   <p>"While Using" is all LoopExplore needs. During a walk the app keeps using GPS when your screen is locked, so stories can open when you reach each spot; iOS shows the blue location indicator while this happens. "Always" is only requested if you turn on nearby alerts in Me, and you can turn it off in iOS Settings at any time.</p>
@@ -43,8 +111,33 @@
   <h2>Notifications</h2>
   <p>Notifications ("Did you know?…") are created on your phone. No notification service or push token is used.</p>
 
+  <h2>Photo hunts</h2>
+  <p>A photo hunt is a list of places you and friends photograph. This is the one feature where photos leave your phone.</p>
+  <ul>
+    <li><strong>Private by link.</strong> Only people who have the invite link and join with a first name can see a hunt's photos. There is no public list and no search. Your phone is identified by a random device id, tied to your LoopExplore account. Other members never see either.</li>
+    <li><strong>Where photos go.</strong> Photos upload through our server (Supabase) into private storage. Other members see them through links that work for 5 minutes.</li>
+    <li><strong>How long.</strong> A hunt lasts at most 14 days (7 by default). Photos are deleted 30 days after it ends. The person who made the hunt can end it early, which deletes all its photos, or remove a member, which deletes that member's photos. Any member can delete their own photos. <strong>Delete my data</strong> deletes all of yours. Once a hunt has ended, no one new can join, and a removed member can't join again.</li>
+    <li><strong>Location.</strong> Your location is sent with a photo only when you are at the stop (within 40 m). Otherwise no location is sent or stored. After 30 days we keep counts and, for on-site photos, where people stood and faced. No photos, no names and no device ids.</li>
+    <li><strong>Reporting.</strong> Anyone can report a photo. It is hidden from other members right away and reviewed by the app's admin.</li>
+    <li><strong>Counts.</strong> The server keeps simple counts per hunt (members, photos, skips, share cards made). There are no tracking tools and no ads.</li>
+    <li><strong>Share cards</strong> are made on your phone from your own photo only.</li>
+    <li><strong>Old photos</strong> shown in the app are public domain or marked "no known restrictions" (Library of Congress, New York Public Library) or CC0. Wikimedia Commons photos are credited in the app.</li>
+  </ul>
+  <p>Our <a href="terms.html">terms</a> explain what is not allowed.</p>
+
+  <h2>Sponsored hunts and rewards</h2>
+  <p>A sponsored hunt is a photo hunt a brand pays for. It is always labeled "Sponsored by" and the brand's name, and you join it only if you choose to.</p>
+  <ul>
+    <li><strong>Players don't see each other.</strong> In a sponsored hunt you see only your own photos.</li>
+    <li><strong>What the brand sees.</strong> Only numbers: how many people joined, started, finished, got a reward and used it, by day. Never names, photos, device ids or where anyone walked.</li>
+    <li><strong>Rewards need Sign in with Apple.</strong> To give one reward per person, we keep a scrambled (hashed) form of your Apple account id with your reward code. We can't turn it back into your Apple id, and it stays after you delete your account so the same person can't claim twice.</li>
+    <li><strong>Fair play.</strong> To stop abuse we keep a scrambled (hashed) form of your IP address for one hour when you join a sponsored hunt or upload a photo to one.</li>
+    <li><strong>On-site check.</strong> A photo counts toward a reward only if our server finds it was taken at the stop (within about 60 m). Off-site photos keep no location.</li>
+  </ul>
+  <p>The rules for sponsored hunts are in our <a href="terms.html#sponsored">terms</a>.</p>
+
   <h2>Sharing</h2>
-  <p>Nothing is shared unless you tap <strong>Share my loop</strong>. The share card cuts off the first and last 150 m of your route so it never shows where you started or ended.</p>
+  <p>A loop or plan is shared only when you turn its link on. People with the link see its title and stops, and the first names of people who joined. Never where you started. <strong>Share my loop</strong> makes a picture card that cuts off the first and last 150 m of your route, so it never shows where you started or ended.</p>
 
   <h2>Children</h2>
   <p>LoopExplore is not directed at children under 13 and does not knowingly collect information from them.</p>
@@ -53,7 +146,7 @@
   <p>If this policy changes, we'll update this page and the date above.</p>
 
   <h2>Contact</h2>
-  <p>Questions: <a href="mailto:alexandrav721@gmail.com?subject=LoopExplore">alexandrav721@gmail.com</a></p>
+  <p>Questions, or to ask about your data: <a href="mailto:alexandrav721@gmail.com?subject=LoopExplore">alexandrav721@gmail.com</a></p>
 
   <footer>LoopExplore · <a href="index.html">Help &amp; contact</a></footer>
 </main>
